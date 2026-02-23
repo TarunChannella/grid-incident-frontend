@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: #F7FFF7;
+  --color-surface: #FFFFFF;
+  --color-text: #0F1724;
+
+  --color-primary: #7C3AED;
+  --color-primary-hover: #6B21A8;
+
+  --color-secondary: #06B6D4;
+  --color-secondary-hover: #0891B2;
+
+  --color-accent-yellow: #FFD166;
+  --color-accent-dark: #0F1724;
+
+  --color-critical: #F43F5E;
+  --color-safe: #06B6D4;
+  --color-warning: #FFD166;
+
+  --font-sans: "Outfit", "Inter", "system-ui", "sans-serif";
+  --font-mono: "Fira Code", "monospace";
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-bounce-soft: bounce 2s infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 15px rgba(255, 107, 107, 0.3);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text antialiased overflow-x-hidden;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400 transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-surface/80 backdrop-blur-xl border border-white/40 rounded-3xl shadow-soft hover:shadow-lg transition-all duration-300;
+  }
+
+  .card-gradient {
+    @apply bg-gradient-to-br from-white to-[#F7FFF7] border border-gray-100;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+}
