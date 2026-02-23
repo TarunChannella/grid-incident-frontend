@@ -37,7 +37,7 @@ const Login = () => {
 
                 // Sync to backend Supabase users table
                 try {
-                    await fetch('http://localhost:5000/api/users', {
+                    await fetch('https://grid-incident-backend.onrender.com/api/users', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
